@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <stdio.h>
+#include <string.h>
 #include <sys/mount.h>
 
 int main(int argc, char** argv) {
@@ -9,8 +10,9 @@ int main(int argc, char** argv) {
         return 2;
     }
 
-    if (unmount(argv[1], 0) != 0) {
-        perror("umount");
+    int error = unmount(argv[1], 0);
+    if (error) {
+        fprintf(stderr, "umount: %s\n", strerror(error));
         return 1;
     }
 

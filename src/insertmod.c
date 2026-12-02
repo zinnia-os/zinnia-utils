@@ -14,8 +14,9 @@ int main(int argc, char** argv) {
     const char* path = argv[1];
     const char* cmdline = argc >= 3 ? argv[2] : NULL;
 
-    if (insertmod(path, cmdline) != 0) {
-        perror("insertmod");
+    int error = insertmod(path, cmdline);
+    if (error) {
+        fprintf(stderr, "insertmod: %s\n", strerror(error));
         return 1;
     }
 
